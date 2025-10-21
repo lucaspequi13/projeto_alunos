@@ -1,6 +1,88 @@
-# TCS Full-Stack Dev Environment
+# Sistema de Gerenciamento de Alunos
 
-Este repositório contém um ambiente de desenvolvimento padronizado com Docker Compose para um app full‑stack (React + Vite, NestJS, Postgres, pgAdmin e Nginx).
+Sistema simples de gerenciamento de alunos desenvolvido com React, implementando conceitos de Programação Orientada a Objetos e operações com arrays.
+
+## Funcionalidades
+
+- Cadastro de alunos com nome, idade, curso e nota final
+- Edição e exclusão de alunos
+- Listagem de alunos em tabela
+- Relatórios utilizando operações com arrays:
+  - Lista de alunos aprovados (filter)
+  - Médias de notas e idades (reduce)
+  - Quantidade de alunos por curso (reduce)
+  - Lista de alunos em ordem alfabética (sort)
+
+## Tecnologias Utilizadas
+
+- React
+- Vite
+- Docker
+- Docker Compose
+
+## Como Executar
+
+1. Clone o repositório:
+```bash
+git clone [URL_DO_REPOSITORIO]
+cd projeto_alunos
+```
+
+2. Execute com Docker Compose:
+```bash
+docker-compose up --build
+```
+
+3. Acesse a aplicação em:
+```
+http://localhost:3000
+```
+
+## Estrutura do Projeto
+
+- `frontend/`: Contém a aplicação React
+  - `src/App.jsx`: Componente principal com a implementação da classe Aluno e interface
+  - `vite.config.js`: Configuração do Vite
+- `docker-compose.yml`: Configuração do ambiente Docker
+- `frontend/Dockerfile`: Configuração do container do frontend
+
+## Implementação
+
+### Classe Aluno
+
+```javascript
+class Aluno {
+  constructor(nome, idade, curso, notaFinal) {
+    this.nome = nome;
+    this.idade = idade;
+    this.curso = curso;
+    this.notaFinal = notaFinal;
+  }
+
+  isAprovado() {
+    return this.notaFinal >= 7;
+  }
+
+  toString() {
+    return `Aluno: ${this.nome}, Idade: ${this.idade}, Curso: ${this.curso}, Nota: ${this.notaFinal}`;
+  }
+}
+```
+
+### Operações com Arrays
+
+- **Filter**: Usado para filtrar alunos aprovados
+- **Reduce**: Usado para calcular médias e agrupar alunos por curso
+- **Sort**: Usado para ordenar alunos por nome
+- **Map**: Usado para renderizar dados na tabela e formatar saídas
+
+## Autor
+
+[SEU_NOME]
+
+## Licença
+
+MIT
 
 ## Requisitos
 
